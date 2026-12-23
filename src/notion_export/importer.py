@@ -54,7 +54,7 @@ def create_import_tree(raw_root: Path, clean_root: Path) -> tuple[int, int, int]
 def replace_project_contents(
     project_root: Path, clean_root: Path, archive: Path, workspace: Path
 ) -> int:
-    protected_names = {"src", "tests", "restore_notion_export.py"}
+    protected_names = {"src", "tests"}
     protected_names.update(path.name.casefold() for path in project_root.glob("*.zip"))
     if archive.parent == project_root:
         protected_names.add(archive.name.casefold())
